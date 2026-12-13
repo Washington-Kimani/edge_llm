@@ -1,0 +1,9 @@
+[package]
+name = "edge-llm"
+version = "0.1.0"
+edition = "2024"
+description = "A lightweight launcher for local llama.cpp inference on edge devices"
+
+[[bin]]
+name = "edge-llm"
+path = "src/main.rs"
