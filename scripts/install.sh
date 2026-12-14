@@ -23,10 +23,22 @@ trap 'rm -rf "$temporary_dir"' EXIT HUP INT TERM
 download_url="https://github.com/${repository}/releases/latest/download/${asset}"
 token="${GH_TOKEN:-${GITHUB_TOKEN:-}}"
 if [ -n "$token" ]; then
+	if ! command -v python3 >/dev/null 2>&1; then
+		printf '%s\n' "Python 3 is required to resolve private GitHub release assets." >&2
+		exit 1
+	fi
+	asset_url="$(
+		curl --fail --silent --show-error --location \
+			--header "Authorization: Bearer ${token}" \
+			--header "Accept: application/vnd.github+json" \
+			"https://api.github.com/repos/${repository}/releases/latest" |
+			python3 -c 'import json, sys; name = sys.argv[1]; print(next(asset["url"] for asset in json.load(sys.stdin)["assets"] if asset["name"] == name))' "$asset"
+	)"
 	curl --fail --silent --show-error --location \
 		--header "Authorization: Bearer ${token}" \
+		--header "Accept: application/octet-stream" \
 		--output "${temporary_dir}/${asset}" \
-		"$download_url"
+		"$asset_url"
 else
 	curl --fail --silent --show-error --location \
 		--output "${temporary_dir}/${asset}" \

@@ -30,14 +30,14 @@ The sources do not provide a fair head-to-head benchmark of these languages runn
 
 ### Linux release binary
 
-Maintainers can publish Linux x86_64 and ARM64 release binaries by pushing a version tag matching `Cargo.toml` (for example, `v0.2.0`):
+Maintainers can publish Linux x86_64 and ARM64 release binaries by pushing a version tag matching `Cargo.toml`:
 
 ```sh
 git tag vX.Y.Z
 git push origin vX.Y.Z
 ```
 
-For this private repository, clone it with your GitHub authentication and set `GH_TOKEN` to a token with contents read access before running the installer:
+For this private repository, clone it with your GitHub authentication and set `GH_TOKEN` to a token with contents read access before running the installer. Private release downloads also require Python 3 to resolve the authenticated release asset:
 
 ```sh
 git clone git@github.com:Washington-Kimani/edge_llm.git

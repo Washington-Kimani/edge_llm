@@ -1,6 +1,6 @@
 [package]
 name = "edge-llm"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 description = "A lightweight CLI for local Ollama and llama.cpp inference"
 license = "MIT"

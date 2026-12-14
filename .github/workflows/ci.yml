@@ -24,3 +24,6 @@ jobs:
       - run: cargo fmt --check
       - run: cargo test --all-targets
       - run: cargo install --path . --locked --root target/install-test
+      - name: Check Linux installer syntax
+        if: runner.os == 'Linux'
+        run: sh -n scripts/install.sh
