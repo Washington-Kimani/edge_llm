@@ -23,3 +23,4 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo fmt --check
       - run: cargo test --all-targets
+      - run: cargo install --path . --locked --root target/install-test
